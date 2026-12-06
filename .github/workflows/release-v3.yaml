@@ -112,3 +112,30 @@ jobs:
           valgrind ./list_test 3
           valgrind ./list_test 4
           valgrind ./list_test 5
+
+      - name: Compilation TP4
+        run: |
+          cd v3/TP4/Code
+          make mrproper
+          make
+
+      - name: Tests fourni du TP4
+        run: |
+          cd v3/TP4/Code
+          make tests
+
+      - name: Execution TP4
+        run: |
+          cd v3/TP4/Code
+          ./skiplisttest -c 1
+          ./skiplisttest -s 1
+          ./skiplisttest -i 1
+          ./skiplisttest -r 1
+
+      - name: Execution TP4 avec Valgrind
+        run: |
+          cd v3/TP4/Code
+          valgrind ./skiplisttest -c 1
+          valgrind ./skiplisttest -s 1
+          valgrind ./skiplisttest -i 1
+          valgrind ./skiplisttest -r 1
