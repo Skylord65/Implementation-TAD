@@ -96,6 +96,8 @@ unsigned int skiplist_size(const SkipList* d) {
 
 SkipList* skiplist_insert(SkipList* d, int value) {
 	Node* p = d->sentinel->link[0].next;
+	
+	// exclure le doublon pour ne pas utiliser la rng
 	while (p!=d->sentinel) {
 		if (p->value == value) return d;
 		p = p->link[0].next;
@@ -108,6 +110,7 @@ SkipList* skiplist_insert(SkipList* d, int value) {
 	n->nblevel = nblevel;
 	n->value = value;
 	int i = nblevel-1;
+	
 	while (i>=0) {
 		if(p->link[i].next==d->sentinel || value < p->link[i].next->value) {
 			n->link[i].next=p->link[i].next;
